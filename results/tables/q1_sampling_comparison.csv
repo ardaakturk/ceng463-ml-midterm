@@ -1,0 +1,13 @@
+data,method,part,mean,max
+"full (45,211 rows)",random,test,0.242,0.872
+"full (45,211 rows)",random,train,0.096,0.393
+"full (45,211 rows)",random,validation,0.243,0.893
+"full (45,211 rows)",stratified,test,0.001,0.001
+"full (45,211 rows)",stratified,train,0.001,0.001
+"full (45,211 rows)",stratified,validation,0.002,0.002
+"subsample (1,000 rows)",random,test,1.668,6.3
+"subsample (1,000 rows)",random,train,0.642,2.2
+"subsample (1,000 rows)",random,validation,1.511,5.8
+"subsample (1,000 rows)",stratified,test,0.2,0.2
+"subsample (1,000 rows)",stratified,train,0.081,0.133
+"subsample (1,000 rows)",stratified,validation,0.253,0.3

@@ -1,0 +1,5 @@
+,rows,yes_count,yes_rate
+train,27126,3173,0.117
+validation,9042,1058,0.117
+test,9043,1058,0.117
+full,45211,5289,0.117
