@@ -28,4 +28,6 @@ def load_bank_marketing() -> pd.DataFrame:
         df.to_csv(BANK_CSV_PATH, index=False)
         dataset.variables.to_csv(BANK_VARIABLES_PATH, index=False)
 
-    return pd.read_csv(BANK_CSV_PATH)
+    df = pd.read_csv(BANK_CSV_PATH)
+    # ucimlrepo labels this column "day_of_week", but it holds the day of the month (1–31).
+    return df.rename(columns={"day_of_week": "day_of_month"})
