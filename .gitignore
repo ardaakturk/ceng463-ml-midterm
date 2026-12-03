@@ -13,3 +13,12 @@ wheels/
 
 # Dataset
 data/
+
+# LaTeX build files
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.out
+*.toc

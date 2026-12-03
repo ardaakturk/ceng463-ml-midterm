@@ -1,0 +1,75 @@
+% Experimental protocol for Questions 1, 2, 4 and 5 (Bank Marketing).
+% Compile on its own:  latexmk -pdf protocol_diagram.tex
+% Or include the resulting PDF in the report with \includegraphics.
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[T1]{fontenc}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\sffamily\small,
+    box/.style={draw, rounded corners=2pt, align=center, minimum height=1.0cm,
+                text width=3.6cm, fill=white},
+    data/.style={box, fill=blue!7},
+    train/.style={box, fill=green!10},
+    val/.style={box, fill=orange!12},
+    test/.style={box, fill=red!10},
+    note/.style={align=left, text width=4.3cm, font=\sffamily\scriptsize},
+    arr/.style={-{Stealth[length=2.2mm]}, thick},
+    node distance=0.75cm and 0.9cm,
+]
+
+% ---- data and split -------------------------------------------------------
+\node[data] (full) {\textbf{Bank Marketing}\\45{,}211 rows, 16 features\\``yes'' rate 11.7\%};
+\node[data, below=of full] (audit) {\textbf{Audit (Q1a)}\\missing, duplicates,\\anomalies; drop \texttt{duration}};
+\node[data, below=of audit] (split) {\textbf{Stratified split (Q1b)}\\seed 42, before any fitting};
+
+\node[train, below left=1.0cm and 0.6cm of split] (train) {\textbf{Train} 60\%\\27{,}126 rows};
+\node[val,   below=1.0cm of split]                  (val)   {\textbf{Validation} 20\%\\9{,}042 rows};
+\node[test,  below right=1.0cm and 0.6cm of split]  (test)  {\textbf{Test} 20\%\\9{,}043 rows\\\textit{locked}};
+
+\draw[arr] (full) -- (audit);
+\draw[arr] (audit) -- (split);
+\draw[arr] (split.south) -- ++(0,-0.4) -| (train.north);
+\draw[arr] (split) -- (val);
+\draw[arr] (split.south) -- ++(0,-0.4) -| (test.north);
+
+% ---- development on train ---------------------------------------------------
+\node[train, below=of train] (cv) {\textbf{5-fold stratified CV}\\on train only (seed 42)};
+\node[train, below=of cv] (fold) {each fold: fit\\\textbf{preprocessing + model}\\on 4 folds, score on 1};
+\node[train, below=of fold] (select) {\textbf{Select hyperparameters}\\by mean CV Macro-F1\\(Q2b, Q4b--d)};
+\node[train, below=of select] (refit) {\textbf{Refit} selected pipeline\\on the full train set};
+
+\draw[arr] (train) -- (cv);
+\draw[arr] (cv) -- (fold);
+\draw[arr] (fold) -- (select);
+\draw[arr] (select) -- (refit);
+
+% ---- validation analyses ------------------------------------------------------
+\node[val, below=of val, yshift=-3.55cm, text width=4.4cm] (analyse) {\textbf{Validation analyses}\\metrics, confusion matrices,\\imbalance (Q2c--d)\\error analysis (Q2e)\\permutation importance (Q4e)\\robustness (Q5b)};
+\node[val, below=of analyse, text width=4.4cm] (compare) {\textbf{Compare candidates}\\(CV folds + validation)\\CV mean $\pm$ std (Q5a)\\paired bootstrap (Q5c)\\multi-criteria table (Q5d)};
+
+\draw[arr] (refit.east) -- (analyse.west);
+\draw[arr] (val) -- (analyse);
+\draw[arr] (analyse) -- (compare);
+
+% ---- freeze and final test ---------------------------------------------------
+\node[test, below=of compare] (freeze) {\textbf{Freeze} hyperparameters\\and selection rule};
+\node[test, right=of freeze] (final) {\textbf{One final evaluation}\\of all frozen candidates\\on test (Q5e)};
+
+\draw[arr] (compare) -- (freeze);
+\draw[arr] (freeze) -- (final);
+\draw[arr, dashed] (test.south) -- (final.north)
+    node[pos=0.5, right, note, text width=2.6cm] {opened only once,\\after freezing};
+
+% ---- leakage rules -------------------------------------------------------------
+\node[note, draw, dashed, rounded corners=2pt, fill=gray!5, inner sep=5pt,
+      right=1.3cm of audit, text width=4.6cm] (rules) {%
+  \textbf{Leakage controls}\\[2pt]
+  $\bullet$ split before any fitting\\
+  $\bullet$ imputer, scaler, encoder, binning live\\\phantom{$\bullet$} inside the pipeline: fitted on the\\\phantom{$\bullet$} training part only (train or CV folds)\\
+  $\bullet$ \texttt{duration} excluded (known only\\\phantom{$\bullet$} after the call)\\
+  $\bullet$ no tuning decision uses test data};
+
+\end{tikzpicture}
+\end{document}
