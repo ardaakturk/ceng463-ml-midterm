@@ -1,0 +1,12 @@
+{
+  "name": "categorical_nb",
+  "selection_metric": "f1_macro",
+  "selected_params": {
+    "model__alpha": 0.1,
+    "preprocess__numeric__bin__n_bins": 50,
+    "preprocess__numeric__bin__strategy": "uniform"
+  },
+  "cv_macro_f1_mean": 0.6648,
+  "cv_macro_f1_std": 0.0067,
+  "train_fit_seconds": 0.074
+}

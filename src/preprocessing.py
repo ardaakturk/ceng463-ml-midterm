@@ -10,7 +10,13 @@ import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
+from sklearn.preprocessing import (
+    FunctionTransformer,
+    KBinsDiscretizer,
+    OneHotEncoder,
+    OrdinalEncoder,
+    StandardScaler,
+)
 
 NUMERIC_FEATURES = ["age", "balance", "day_of_month", "campaign", "pdays", "previous"]
 CATEGORICAL_FEATURES = [
@@ -75,6 +81,42 @@ def build_preprocessor(
     return ColumnTransformer(
         transformers=[
             ("numeric", Pipeline(numeric_steps), numeric_features),
+            ("categorical", Pipeline(categorical_steps), CATEGORICAL_FEATURES),
+        ],
+        remainder="drop",
+        verbose_feature_names_out=False,
+    )
+
+
+
+def build_nb_preprocessor(n_bins: int = 10, strategy: str = "quantile") -> ColumnTransformer:
+    """Return an unfitted preprocessing step that feeds CategoricalNB.
+
+    CategoricalNB models each feature as a set of categories, so every column is
+    turned into integer category codes:
+    - numeric columns are cut into n_bins bins whose edges are learned on the
+      training data ("quantile": equal-count bins, "uniform": equal-width bins).
+      With quantile bins, the sentinel pdays=-1 (82% of rows) and previous=0 end up
+      in a bin of their own, because sklearn drops bins of zero width.
+    - categorical columns get "missing" for NaN, then an integer code per category.
+      A category never seen in training has no code; it is mapped to the most
+      frequent training category. (A reserved extra code would not be neutral:
+      with Laplace smoothing an unseen value is ~7x more likely under the smaller
+      "yes" class, simply because that class has fewer training rows.)
+    No scaling: bin membership depends only on the order of the values.
+    """
+    numeric_steps = [
+        ("impute", SimpleImputer(strategy="median")),
+        ("bin", KBinsDiscretizer(n_bins=n_bins, encode="ordinal", strategy=strategy)),
+    ]
+    categorical_steps = [
+        ("impute", SimpleImputer(strategy="constant", fill_value="missing")),
+        ("encode", OrdinalEncoder(handle_unknown="use_encoded_value", unknown_value=np.nan)),
+        ("unseen_to_mode", SimpleImputer(strategy="most_frequent")),
+    ]
+    return ColumnTransformer(
+        transformers=[
+            ("numeric", Pipeline(numeric_steps), NUMERIC_FEATURES),
             ("categorical", Pipeline(categorical_steps), CATEGORICAL_FEATURES),
         ],
         remainder="drop",
