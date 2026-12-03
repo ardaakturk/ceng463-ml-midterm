@@ -4,6 +4,7 @@ Every step that learns something from data (medians, means, standard deviations,
 category lists) lives inside a scikit-learn Pipeline, so it is fitted only on the
 data passed to .fit() — the training set, or the training folds during CV.
 """
+
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
@@ -13,8 +14,15 @@ from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardSc
 
 NUMERIC_FEATURES = ["age", "balance", "day_of_month", "campaign", "pdays", "previous"]
 CATEGORICAL_FEATURES = [
-    "job", "marital", "education", "default", "housing",
-    "loan", "contact", "month", "poutcome",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "poutcome",
 ]
 # Known only after the call has ended, so it cannot be used during prediction.
 # Columns not listed above are dropped by the ColumnTransformer (remainder="drop").
@@ -35,11 +43,25 @@ def mark_never_contacted_as_missing(X: pd.DataFrame) -> pd.DataFrame:
     return X
 
 
-def build_preprocessor(scale_numeric: bool = True) -> ColumnTransformer:
-    """Return an unfitted preprocessing step for numeric and categorical columns."""
+def build_preprocessor(
+    scale_numeric: bool = True, numeric_features: list[str] | None = None
+) -> ColumnTransformer:
+    """Return an unfitted preprocessing step for numeric and categorical columns.
+
+    numeric_features defaults to NUMERIC_FEATURES. It is only overridden in the
+    Q1(d) leakage demonstration, to add the excluded `duration` column on purpose.
+    """
+
+    if numeric_features is None:
+        numeric_features = NUMERIC_FEATURES
+
     numeric_steps = [
-        ("mark_never_contacted", FunctionTransformer(
-            mark_never_contacted_as_missing, feature_names_out="one-to-one")),
+        (
+            "mark_never_contacted",
+            FunctionTransformer(
+                mark_never_contacted_as_missing, feature_names_out="one-to-one"
+            ),
+        ),
         ("impute", SimpleImputer(strategy="median", add_indicator=True)),
     ]
     if scale_numeric:
@@ -52,7 +74,7 @@ def build_preprocessor(scale_numeric: bool = True) -> ColumnTransformer:
 
     return ColumnTransformer(
         transformers=[
-            ("numeric", Pipeline(numeric_steps), NUMERIC_FEATURES),
+            ("numeric", Pipeline(numeric_steps), numeric_features),
             ("categorical", Pipeline(categorical_steps), CATEGORICAL_FEATURES),
         ],
         remainder="drop",
