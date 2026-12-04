@@ -10,6 +10,10 @@ one protocol:
                   to results/candidates/<name>/, and the pipeline refitted on the
                   full training set is saved, so Q4/Q5 reuse exactly this model.
 3. classification_metrics(): one metric definition used everywhere.
+4. Decision threshold: predict() says "yes" above probability 0.5, which is not
+   equally good for every model. Each candidate's threshold is tuned on its OOF
+   predictions (max Macro-F1) and frozen with it, so models are compared at their
+   own best operating point. Validation and test are never used to choose it.
 """
 
 import json
@@ -115,9 +119,66 @@ def classification_metrics(y_true, y_pred, y_score=None) -> dict:
     return metrics
 
 
-def evaluate(model, X, y) -> dict:
+def predict_with_threshold(model, X, threshold=None) -> np.ndarray:
+    """Class predictions. threshold=None uses the model's own predict() (0.5 rule);
+    otherwise "yes" whenever the predicted probability is >= threshold."""
+    if threshold is None:
+        return model.predict(X)
+    return (positive_scores(model, X) >= threshold).astype(int)
+
+
+def evaluate(model, X, y, threshold=None) -> dict:
     """Metrics of an already fitted model on (X, y), e.g. the validation set."""
-    return classification_metrics(y, model.predict(X), positive_scores(model, X))
+    y_pred = predict_with_threshold(model, X, threshold)
+    return classification_metrics(y, y_pred, positive_scores(model, X))
+
+
+# ----------------------------------------------------------------------- thresholds
+
+def threshold_curve(y_true, y_score) -> pd.DataFrame:
+    """Metrics for every possible threshold at once ("yes" if score >= threshold).
+
+    Sorting the scores from high to low and lowering the threshold one distinct
+    score at a time, the counts TP/FP only grow; cumulative sums give the confusion
+    matrix at every threshold without re-predicting.
+    """
+    y_true = np.asarray(y_true)
+    y_score = np.asarray(y_score)
+    order = np.argsort(-y_score, kind="mergesort")
+    scores, labels = y_score[order], y_true[order]
+    last_of_each_score = np.r_[np.flatnonzero(np.diff(scores)), len(scores) - 1]
+
+    tp = np.cumsum(labels)[last_of_each_score]
+    fp = (last_of_each_score + 1) - tp
+    positives, negatives = labels.sum(), len(labels) - labels.sum()
+    fn, tn = positives - tp, negatives - fp
+
+    f1_yes = 2 * tp / (2 * tp + fp + fn)
+    f1_no = 2 * tn / (2 * tn + fn + fp)
+    return pd.DataFrame({
+        "threshold": scores[last_of_each_score],
+        "predicted_yes": tp + fp,
+        "recall_yes": tp / positives,
+        "precision_yes": tp / (tp + fp),
+        "false_positive_rate": fp / negatives,
+        "f1_yes": f1_yes,
+        "macro_f1": (f1_yes + f1_no) / 2,
+    })
+
+
+def best_macro_f1_threshold(y_true, y_score) -> float:
+    """Threshold that maximizes Macro-F1 (choose it on OOF predictions, never on
+    validation or test)."""
+    curve = threshold_curve(y_true, y_score)
+    return float(curve.loc[curve["macro_f1"].idxmax(), "threshold"])
+
+
+def threshold_for_recall(y_true, y_score, target_recall) -> float:
+    """Highest threshold whose recall on "yes" reaches target_recall, i.e. the
+    fewest "yes" predictions (calls) that still find that share of subscribers."""
+    curve = threshold_curve(y_true, y_score)
+    reaching = curve[curve["recall_yes"] >= target_recall]
+    return float(reaching["threshold"].max())
 
 
 # ----------------------------------------------------------- out-of-fold predictions
@@ -165,6 +226,7 @@ def save_candidate(name, estimator, X_train, y_train, selected_params=None):
 
     Writes to results/candidates/<name>/:
       params.json            chosen hyperparameters + CV summary + training time
+                             + decision threshold tuned on the OOF predictions
       cv_fold_scores.csv     per-fold metrics (Q5a: mean and std across folds)
       oof_predictions.csv    out-of-fold predictions (Q5c: paired bootstrap)
       model.joblib           pipeline refitted on the full training set
@@ -181,12 +243,25 @@ def save_candidate(name, estimator, X_train, y_train, selected_params=None):
     fitted = clone(estimator).fit(X_train, y_train)
     fit_seconds = time.perf_counter() - start
 
+    # A constant score (the dummy) has nothing to tune: keep the default rule.
+    if oof["y_score"].nunique() > 1:
+        threshold = best_macro_f1_threshold(oof["y_true"], oof["y_score"])
+        oof_macro_f1_tuned = classification_metrics(
+            oof["y_true"], (oof["y_score"] >= threshold).astype(int))["macro_f1"]
+    else:
+        threshold, oof_macro_f1_tuned = None, None
+
     summary = {
         "name": name,
         "selection_metric": SELECTION_METRIC,
         "selected_params": selected_params or {},
         "cv_macro_f1_mean": round(float(fold_scores["macro_f1"].mean()), 4),
         "cv_macro_f1_std": round(float(fold_scores["macro_f1"].std(ddof=1)), 4),
+        # Not rounded: the threshold is an exact score value (e.g. 2/3 for k-NN with
+        # k=3), and a rounded 0.666667 would no longer include those scores.
+        "decision_threshold": threshold,
+        "oof_macro_f1_at_threshold": (
+            None if oof_macro_f1_tuned is None else round(float(oof_macro_f1_tuned), 4)),
         "train_fit_seconds": round(fit_seconds, 3),
     }
     (out_dir / "params.json").write_text(json.dumps(summary, indent=2, default=str))
@@ -202,3 +277,8 @@ def load_candidate(name):
     model = joblib.load(out_dir / "model.joblib")
     summary = json.loads((out_dir / "params.json").read_text())
     return model, summary
+
+
+def load_oof(name) -> pd.DataFrame:
+    """Out-of-fold predictions saved by save_candidate()."""
+    return pd.read_csv(CANDIDATES_DIR / name / "oof_predictions.csv", index_col=0)

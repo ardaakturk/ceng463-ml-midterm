@@ -1,0 +1,5 @@
+,accuracy,error_rate_no,error_rate_yes,missed_yes,false_yes
+Dummy (majority),0.883,0.0,1.0,1058,0
+Logistic Regression,0.7541,0.2291,0.3724,394,1829
+Categorical NB,0.8729,0.0644,0.6002,635,514
+k-NN,0.877,0.0393,0.7543,798,314

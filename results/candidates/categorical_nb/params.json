@@ -8,5 +8,7 @@
   },
   "cv_macro_f1_mean": 0.6648,
   "cv_macro_f1_std": 0.0067,
-  "train_fit_seconds": 0.074
+  "decision_threshold": 0.4099406853735861,
+  "oof_macro_f1_at_threshold": 0.6672,
+  "train_fit_seconds": 0.058
 }

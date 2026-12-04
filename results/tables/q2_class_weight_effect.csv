@@ -1,0 +1,3 @@
+,cv_macro_f1,cv_recall_yes,cv_roc_auc,val_accuracy,val_macro_f1,val_recall_yes,val_precision_yes,val_roc_auc,val_pr_auc
+class_weight=None,0.6015,0.1655,0.7606,0.8944,0.6185,0.1881,0.6746,0.769,0.4127
+class_weight=balanced,0.6075,0.6196,0.7613,0.7541,0.6105,0.6276,0.2663,0.7698,0.4083

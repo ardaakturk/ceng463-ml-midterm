@@ -4,5 +4,7 @@
   "selected_params": {},
   "cv_macro_f1_mean": 0.4689,
   "cv_macro_f1_std": 0.0,
+  "decision_threshold": null,
+  "oof_macro_f1_at_threshold": null,
   "train_fit_seconds": 0.001
 }

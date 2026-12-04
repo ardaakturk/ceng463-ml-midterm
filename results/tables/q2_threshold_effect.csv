@@ -1,0 +1,4 @@
+,threshold,oof_macro_f1@0.5,oof_macro_f1@tuned,val_macro_f1@0.5,val_macro_f1@tuned,val_recall_yes@0.5,val_recall_yes@tuned,val_precision_yes@0.5,val_precision_yes@tuned
+Logistic Regression,0.6606,0.6074,0.6805,0.6105,0.6903,0.6276,0.4234,0.2663,0.4776
+Categorical NB,0.4099,0.6647,0.6672,0.6763,0.685,0.3998,0.4461,0.4514,0.4419
+k-NN,0.6667,0.6125,0.6125,0.6255,0.6255,0.2457,0.2457,0.453,0.453
