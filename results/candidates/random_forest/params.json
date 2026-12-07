@@ -1,0 +1,16 @@
+{
+  "name": "random_forest",
+  "selection_metric": "f1_macro",
+  "selected_params": {
+    "model__class_weight": "balanced_subsample",
+    "model__max_depth": null,
+    "model__max_features": 0.5,
+    "model__min_samples_leaf": 10,
+    "model__n_estimators": 300
+  },
+  "cv_macro_f1_mean": 0.6959,
+  "cv_macro_f1_std": 0.0066,
+  "decision_threshold": 0.5117581073697679,
+  "oof_macro_f1_at_threshold": 0.696,
+  "train_fit_seconds": 10.617
+}

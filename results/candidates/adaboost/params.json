@@ -1,0 +1,13 @@
+{
+  "name": "adaboost",
+  "selection_metric": "f1_macro",
+  "selected_params": {
+    "model__learning_rate": 1.0,
+    "model__n_estimators": 25
+  },
+  "cv_macro_f1_mean": 0.6104,
+  "cv_macro_f1_std": 0.0059,
+  "decision_threshold": 0.36464255543652163,
+  "oof_macro_f1_at_threshold": 0.6513,
+  "train_fit_seconds": 0.334
+}

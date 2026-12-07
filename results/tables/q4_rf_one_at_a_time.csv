@@ -1,0 +1,14 @@
+hyperparameter,value,train_macro_f1,cv_macro_f1
+n_estimators,300,0.8007,0.6959
+n_estimators,100,0.8002,0.692
+max_depth,None,0.8007,0.6959
+max_depth,16,0.7689,0.6905
+max_depth,8,0.6635,0.6492
+max_features,0.5,0.8007,0.6959
+max_features,0.8,0.8083,0.6927
+max_features,0.3,0.7865,0.6919
+max_features,sqrt,0.7491,0.6839
+min_samples_leaf,10,0.8007,0.6959
+min_samples_leaf,5,0.8867,0.6929
+min_samples_leaf,20,0.7512,0.6834
+min_samples_leaf,1,1.0,0.6257

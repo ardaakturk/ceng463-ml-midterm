@@ -1,0 +1,13 @@
+{
+  "name": "gradient_boosting",
+  "selection_metric": "f1_macro",
+  "selected_params": {
+    "model__learning_rate": 0.3,
+    "model__n_estimators": 1000
+  },
+  "cv_macro_f1_mean": 0.6516,
+  "cv_macro_f1_std": 0.0049,
+  "decision_threshold": 0.24630725756729085,
+  "oof_macro_f1_at_threshold": 0.6786,
+  "train_fit_seconds": 24.986
+}

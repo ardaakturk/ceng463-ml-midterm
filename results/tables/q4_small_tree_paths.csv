@@ -1,0 +1,9 @@
+path,train_clients,yes_rate,predicts
+poutcome_success <= 0.50  AND  contact_missing <= 0.50  AND  housing_yes <= 0.50,9216,0.16,yes
+poutcome_success <= 0.50  AND  contact_missing <= 0.50  AND  housing_yes > 0.50,9234,0.086,no
+poutcome_success <= 0.50  AND  contact_missing > 0.50  AND  marital_married <= 0.50,3028,0.058,no
+poutcome_success <= 0.50  AND  contact_missing > 0.50  AND  marital_married > 0.50,4755,0.033,no
+poutcome_success > 0.50  AND  campaign <= 6.50  AND  housing_no <= 0.50,281,0.527,yes
+poutcome_success > 0.50  AND  campaign <= 6.50  AND  housing_no > 0.50,601,0.7,yes
+poutcome_success > 0.50  AND  campaign > 6.50  AND  age <= 27.00,1,1.0,yes
+poutcome_success > 0.50  AND  campaign > 6.50  AND  age > 27.00,10,0.0,no

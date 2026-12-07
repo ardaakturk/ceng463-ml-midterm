@@ -1,0 +1,3 @@
+ccp_alpha,class_weight,criterion,max_depth,min_samples_leaf,train_macro_f1,cv_macro_f1,cv_macro_f1_std,fit_seconds,rank
+0.002,balanced,entropy,12,20,0.6816,0.6777,0.0107,0.234,5
+0.002,balanced,gini,12,1,0.6814,0.6782,0.013,0.2323,1
