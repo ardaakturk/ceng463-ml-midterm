@@ -1,0 +1,13 @@
+,outcome,score,age,job,marital,education,balance,housing,loan,contact,month,day_of_month,campaign,pdays,previous,poutcome
+17873,FN,0.04,46,housemaid,married,secondary,271,yes,no,cellular,jul,30,29,-1,0,
+42595,FN,0.106,45,unemployed,married,secondary,891,yes,no,,jan,7,1,-1,0,
+2483,FN,0.122,60,blue-collar,married,primary,1262,yes,yes,,may,13,1,-1,0,
+5705,FN,0.123,44,technician,divorced,secondary,1262,yes,no,,may,26,11,-1,0,
+18195,FN,0.125,36,housemaid,married,primary,78,yes,no,telephone,jul,30,9,-1,0,
+1767,FN,0.139,32,blue-collar,married,secondary,-1,yes,no,,may,9,1,-1,0,
+29182,FP,0.999,40,management,married,tertiary,543,yes,no,cellular,feb,2,2,262,275,other
+43241,FP,0.992,38,student,single,,444,no,no,cellular,mar,8,3,206,6,success
+44789,FP,0.988,24,student,single,,358,no,no,cellular,sep,14,2,92,2,success
+45047,FP,0.986,69,retired,divorced,secondary,4189,no,no,cellular,oct,18,4,96,2,success
+41688,FP,0.986,24,student,single,secondary,4126,no,no,cellular,oct,2,5,191,2,success
+45132,FP,0.986,61,retired,married,secondary,1058,no,no,cellular,oct,27,1,92,5,success

@@ -9,5 +9,5 @@
   "cv_macro_f1_std": 0.0088,
   "decision_threshold": 0.6606235337720264,
   "oof_macro_f1_at_threshold": 0.6805,
-  "train_fit_seconds": 0.088
+  "train_fit_seconds": 0.108
 }

@@ -1,0 +1,17 @@
+,coefficient
+month_jan,-1.164
+poutcome_failure,-0.845
+month_nov,-0.823
+month_aug,-0.714
+contact_missing,-0.699
+month_jul,-0.621
+poutcome_other,-0.588
+job_housemaid,-0.511
+job_student,0.376
+contact_cellular,0.451
+job_retired,0.465
+month_sep,0.77
+month_oct,0.894
+month_dec,0.924
+month_mar,1.226
+poutcome_success,1.475

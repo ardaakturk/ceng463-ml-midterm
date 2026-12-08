@@ -1,0 +1,13 @@
+,TP,FN,FP,TN
+poutcome = success (%),46.7,0.0,20.8,0.0
+"contacted before, pdays != -1 (%)",59.8,19.8,44.3,14.5
+contact type missing (%),0.2,14.9,2.2,33.3
+month in mar/sep/oct/dec (%),41.5,0.8,38.2,0.2
+month = may (%),6.7,24.6,9.2,34.4
+housing loan = yes (%),16.5,49.8,20.6,60.8
+job student or retired (%),24.6,8.5,28.8,4.5
+median age,38.0,38.0,35.0,39.0
+median balance,953.5,600.0,1060.0,386.0
+median campaign,1.0,2.0,1.0,2.0
+median score,0.9,0.4,0.8,0.4
+n,448.0,610.0,490.0,7494.0
