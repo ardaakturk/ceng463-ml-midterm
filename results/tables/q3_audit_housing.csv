@@ -1,0 +1,10 @@
+column,type,missing,missing_pct,unique,min,max,most_frequent
+MedInc,numeric,0,0.0,12928,0.4999,15.0001,3.125
+HouseAge,numeric,0,0.0,52,1.0,52.0,52.0
+AveRooms,numeric,0,0.0,19392,0.8461538461538461,141.9090909090909,5.0
+AveBedrms,numeric,0,0.0,14233,0.3333333333333333,34.06666666666667,1.0
+Population,numeric,0,0.0,3888,3.0,35682.0,891.0
+AveOccup,numeric,0,0.0,18841,0.6923076923076923,1243.3333333333333,3.0
+Latitude,numeric,0,0.0,862,32.54,41.95,34.06
+Longitude,numeric,0,0.0,844,-124.35,-114.31,-118.31
+MedHouseVal,numeric,0,0.0,3842,0.14999,5.00001,5.00001
