@@ -1,0 +1,7 @@
+\paragraph*{Ridge vs. Lasso (Q3d)}
+\begin{itemize}[nosep]
+\item Selected alphas and CV RMSE: Ridge alpha = 1.0, Lasso alpha = 0.00046; CV RMSE = 0.718 for OLS, Ridge and Lasso alike (Cells 6, 9) $\rightarrow$ regularization does not help because the main objective of regularization is to prevent overfitting. Overfitting usually occurs when there is so many features compared to number of instances. In our example we have only 8 features and 12384 examples, so we do not have an overfitting issue (Cell 6: OLS train RMSE 0.717, CV RMSE 0.718). Since no overfitting occurs, regularization does not bring any gains.
+\item Shrinkage (Ridge): as alpha grows, all coefficients move smoothly towards zero, but none of them becomes exactly zero (Cell 8, middle plot).
+\item Sparsity (Lasso): as alpha grows, the number of non-zero coefficients goes 8 $\rightarrow$ 7 $\rightarrow$ 3 $\rightarrow$ 1 $\rightarrow$ 0 (Cell 8); at alpha = 0.1 only MedInc (0.705), HouseAge (0.107) and Latitude (--0.012) remain (Cell 9).
+\item Correlated predictors: AveRooms (--0.280) and AveBedrms (+0.312) get opposite signs in OLS, and both become zero in the strong Lasso (Cell 9).
+\end{itemize}

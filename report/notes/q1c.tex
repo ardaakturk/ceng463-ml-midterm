@@ -1,0 +1,20 @@
+\paragraph*{Which transformations are relevant for each model family}
+
+\paragraph*{Scaling}
+\begin{itemize}[nosep]
+\item Critical for k-NN, because k-NN decides 'nearest' instances with distance calculations by adding the differences between each feature. Since balance ranges from \textasciitilde{} (-8000, 102000), it outweighs the other features such as age, day\_of\_month and categorical features.
+\item Needed for Logistic Regression. Logistic Regression learns a weight for each feature. A feature measured in large units needs a tiny weight in order to be effective. On the contrary, a feature measured in small units needs comparatively larger weights to achieve the same effect. However, regularization penalizes big weights, unfairly treating the features measured in small units. After scaling, all weights are on the same footing, treating all features equally.
+\item Not needed for Categorical NB and tree-based models. Categorical NB builds a table of probabilities for each feature, in each class. We will convert numerical features into categories for different ranges in order to be able to process them for NB training. These ranges would change after scaling but the rows that go into the same categories would not change, since scaling does not change the orderings between values. On the other side, tree-based models only splits data based on thresholds. Scaling affects these threshold values, however the same instances would go into the same splits after scaling.
+\end{itemize}
+
+\paragraph*{Imputation}
+Needed for all of them. Models perform arithmetics or lookups on feature values. NaN breaks both of them. Any arithmetic operation that contains NaN results in NaN, one missing value affects the whole calculation. Also when we impute the missing values, the comparison stays fair. All models get exactly the same input, so the differences come from the models, not from different handling of missing values. Moreover, imputing does not hide the missingness of the values. We add columns indicating whether the value was missing or not. For example, for numerical features, we add an indicator column (e.g, missingindicator\_pdays), and for categorical features, we impute ``missing'' for NaN, and this becomes a seperate category. So the model can learn whether and how much the missingness of this feature affects the result.
+
+\paragraph*{One-hot encoding}
+Models compute with numbers. However, categorical columns like ``job'' contain text such as ``blue-collar'', ``technician'', ``management'' etc. So we have to convert these texts into numbers. Then the question becomes ``how'' we convert them to numbers. There are two ways: ordinal encoding or one-hot encoding.
+Ordinal encoding imposes an ordering between categorical values.
+For example:
+self-employed -> 0
+blue-collar -> 1
+management -> 2
+However, if there is no natural ordering between categories, this becomes a problem. For example k-NN would calculate a distance between these categories and management would appear closer to blue-collar and more distant to self-employed. A tree-based model would try to separate them based on a threshold value (e.g, $<$ 1,5?). Similarly, a Logistic Regression model learns a weight for each feature, an ordinal ordering would impose that (if learned weight for job is positive) a management profession adds twice as much to the score as blue-collar; and since self-employed's code is 0, this attribute would have no effect on the probability calculation. So we prefer using one-hot encoding so that each of the categories would have their own column, solving the ordering issue between the categories. Even if there is a natural ordering between categories (e.g, primary $<$ secondary $<$ tertiary) models can still learn the orderings from the seperate weights if it exists. The only model for which the encoding choice does not matter is Categorical NB, since it treats the codes only as labels and counts how often each one appears in each class.

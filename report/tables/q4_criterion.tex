@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Decision tree: best configuration per criterion.}
+\label{tab:q4_criterion}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llllllllll}
+\toprule
+ccp\_alpha & class\_weight & criterion & max\_depth & min\_samples\_leaf & train\_macro\_f1 & cv\_macro\_f1 & cv\_macro\_f1\_std & fit\_seconds & rank \\
+\midrule
+0.0020 & balanced & entropy & 12 & 20 & 0.6816 & 0.6777 & 0.0107 & 0.2340 & 5 \\
+0.0020 & balanced & gini & 12 & 1 & 0.6814 & 0.6782 & 0.0130 & 0.2323 & 1 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Regression models: CV RMSE on train and validation MAE/RMSE/$R^2$ (target in \$100,000).}
+\label{tab:q3_results}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & best\_params & cv\_rmse\_mean & cv\_rmse\_std & train\_rmse & val\_MAE & val\_RMSE & val\_R2 \\
+\midrule
+Dummy (mean) & {} & 1.1509 & 0.0136 & 1.1509 & 0.9248 & 1.1719 & -0.0002 \\
+OLS & {} & 0.7184 & 0.0114 & 0.7171 & 0.5333 & 0.7278 & 0.6142 \\
+Ridge & {'alpha': 1} & 0.7184 & 0.0114 & 0.7171 & 0.5333 & 0.7278 & 0.6142 \\
+Lasso & {'alpha': 0.0004642} & 0.7184 & 0.0114 & 0.7171 & 0.5333 & 0.7277 & 0.6144 \\
+Decision Tree & {'max\_depth': None, 'min\_samples\_leaf': 20} & 0.6149 & 0.0165 & 0.5121 & 0.4171 & 0.6175 & 0.7223 \\
+Random Forest & {'max\_features': 0.33, 'min\_samples\_leaf': 1} & 0.5058 & 0.0128 & 0.1880 & 0.3393 & 0.4978 & 0.8195 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Controlled intervention: class weighting for Logistic Regression (same C, folds, preprocessing).}
+\label{tab:q2_classweight}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & cv\_macro\_f1 & cv\_recall\_yes & cv\_roc\_auc & val\_accuracy & val\_macro\_f1 & val\_recall\_yes & val\_precision\_yes & val\_roc\_auc & val\_pr\_auc \\
+\midrule
+class\_weight=None & 0.6015 & 0.1655 & 0.7606 & 0.8944 & 0.6185 & 0.1881 & 0.6746 & 0.7690 & 0.4127 \\
+class\_weight=balanced & 0.6075 & 0.6196 & 0.7613 & 0.7541 & 0.6105 & 0.6276 & 0.2663 & 0.7698 & 0.4083 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

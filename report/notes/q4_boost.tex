@@ -1,0 +1,14 @@
+\paragraph*{Explanation of the boosting methods (Q4d)}
+The differences between sequential error correction (boosting) and independent bagged learners (bagging) are:
+\begin{itemize}[nosep]
+\item Independent bagged learners can be trained at the same time, independent from each other, while boosting models are trained sequentially, one after another, each correcting the mistakes of the previous model.
+\item Independent bagged learners are deep, strong but noisy. Taking the average of them reduces the variance (overfitting). Boosting models are weak and shallow models as individuals, they collectively form a strong model. Correcting the previous model's errors reduces the bias (underfitting).
+\end{itemize}
+
+\paragraph*{Examination of the number of estimators and learning rate for AdaBoost and Gradient Boosting}
+The plot in Cell 13 shows Macro-F1 (left) and PR-AUC (right) against the number of boosting rounds (the ensemble complexity parameter) for each learning rate; solid lines are validation, dashed lines training.
+
+\begin{itemize}[nosep]
+\item Low learning rate requires more estimators to be effective. In the Gradient Boosting grid (Cell 11, CV Macro-F1 at the 0.5 rule), 1000 estimators performed best for the learning rates 0.03, 0.1 and 0.3. The worst result had the lowest number of estimators with low learning rate (100 estimators with 0.03 learning rate); the model suffered from underfitting with such parameters.
+\item High learning rate with high number of estimators tends to overfit. 1000 estimators with 0.5 learning rate had a big gap between training and validation Macro-F1 scores (0.9176 on the training folds while 0.6366 in CV).
+\end{itemize}

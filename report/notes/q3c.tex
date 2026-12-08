@@ -1,0 +1,7 @@
+\paragraph*{Underfitting and overfitting (Q3c)}
+\begin{itemize}[nosep]
+\item Shallow tree (depth 1): train RMSE 0.9524, CV RMSE 0.9571 $\rightarrow$ underfitting (high bias); RMSE is high in both train and CV.
+\item Depth 8: CV RMSE is the lowest 0.6506 $\rightarrow$ Sweet spot; model learned the general pattern, and not started to learn the noise yet.
+\item Deep tree (depth 20): train RMSE 0.0550, CV RMSE 0.7286 $\rightarrow$ overfitting (high variance); model learned the train data too closely and lost its generalization ability.
+\item Conclusion (bias–variance): as the depth of tree increases, bias reduces and variance increases. If the tree is too shallow, bias is high; it is not able to learn the general patterns. If it is too deep, then it learns the noise in the training data, and fails to generalize to the new data.
+\end{itemize}

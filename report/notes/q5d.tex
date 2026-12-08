@@ -1,0 +1,11 @@
+\paragraph*{Selected criteria}
+Our multi-criteria selection table includes Macro-F1 score on validation set with the selected thresholds, robustness (how well models kept their performance under 40\% missing data), inference cost, training cost, explainability and simplicity. The last two are judgement scores.
+
+
+In a scale between 1-5, interpretability scores of the models are selected as: 5 for LR, 4 for Categorical NB, 3 for DT, 2 for RF, and 1 for GB. Simplicity scores are selected as: 5 for LR, 4 for DT, 4 for RF, 3 for Categorical NB, and 2 for Gradient Boosting. We then scaled all scores between 0.00 (represents the worst) and 1.00 (represents the best).
+
+
+Before calculating the weighted sums of the criteria, the weights are selected as: 0.4 for performance since the main target of a bank is to find potential customers, 0.2 for robustness since data is often incomplete, 0.15 for interpretability, 0.1 for inference cost, 0.1 for simplicity and 0.05 for training cost (since it is done only once, it has the least priority).
+
+
+With these selected scores and weights, LR model ranked first (weighted score 0.72, Decision Tree 0.71, Random Forest 0.71). The weights were fixed before the test set was evaluated and were not changed afterwards. When one weight at a time is halved or increased by 50\%, the winner changes in some cases (e.g. performance x1.5 makes Random Forest the winner). In the experiment with 5000 random weight vectors, LR model achieved the highest weighted sum 83.6\% of the time.

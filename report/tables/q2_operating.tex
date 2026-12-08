@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Operating points of the selected Logistic Regression on validation.}
+\label{tab:q2_operating}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & threshold & calls & subscribers\_found & wasted\_calls & recall\_yes & precision\_yes & lift \\
+\midrule
+call everyone & 0.0 & 9042 & 1058 & 7984 & 1.0 & 0.1170 & 1.0 \\
+default 0.5 & 0.5000 & 2493 & 664 & 1829 & 0.6276 & 0.2663 & 2.2763 \\
+tuned (max Macro-F1) & 0.6606 & 938 & 448 & 490 & 0.4234 & 0.4776 & 4.0818 \\
+recall $\geq$ 60\% & 0.5142 & 2243 & 640 & 1603 & 0.6049 & 0.2853 & 2.4385 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

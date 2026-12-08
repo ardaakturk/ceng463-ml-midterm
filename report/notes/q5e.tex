@@ -1,0 +1,7 @@
+\paragraph*{Final test evaluation and selected model}
+Selected model (frozen before the test evaluation): \textbf{Logistic Regression}, with a test Macro-F1 of 0.690 (validation: 0.690). Random Forest has the highest test Macro-F1 (0.706); this does not change the frozen selection.
+
+However, as the importance of performance increases, Random Forest becomes the best option among the models (when the performance weight is increased by 50\%, Random Forest wins; Cell 7). In my opinion, even though LR model is much faster than a Random Forest model in terms of training and inference, the difference is negligible in practice; training is completed in seconds and inference in milliseconds (Random Forest: 10.6 s to train and about 25 ms per 1000 clients, i.e. about one second for all 45,211 clients). Other than that, since a decision about calling a client is a low-risk decision, explainability should not be of a big importance as well. On the other hand, Random Forest's advantage is small: 0.700 vs. 0.690 validation Macro-F1.
+
+
+Since the practical cost difference is negligible between Random Forest and Logistic Regression models, I would choose the Random Forest model even though the Macro-F1 improvement is small.

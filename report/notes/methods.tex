@@ -1,0 +1,6 @@
+\begin{itemize}[nosep]
+\item Classification (Q1, Q2, Q4, Q5): Bank Marketing, target \texttt{y} (term-deposit subscription). \texttt{duration} is excluded because it is known only after the call. Numeric features: median imputation with a missing indicator (pdays = --1 is treated as missing) and standardization (not for trees); categorical features: a ``missing'' category and one-hot encoding with unknown categories ignored. Categorical Naive Bayes uses binned numeric features and integer category codes instead.
+\item Q2 models: majority-class Dummy, Logistic Regression, Categorical Naive Bayes, k-NN. Q4 models: Decision Tree, Random Forest, AdaBoost, Gradient Boosting, with the Q2 Logistic Regression as the reference.
+\item Regression (Q3): California Housing, target median house value (\$100,000). Models: Dummy (mean), OLS, Ridge, Lasso, Decision Tree, Random Forest; linear models are standardized inside the pipeline.
+\item Q5: five finalized candidates (Logistic Regression, Categorical NB, Decision Tree, Random Forest, Gradient Boosting); robustness to missing feature values, a paired bootstrap for a model difference, a weighted multi-criteria selection with a sensitivity analysis, and one final test evaluation.
+\end{itemize}

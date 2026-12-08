@@ -1,0 +1,7 @@
+\paragraph*{Interpretation of decision paths}
+\begin{itemize}[nosep]
+\item path 0: outcome of previous marketing campaign was not successful, contact type is known (cellular/telephone), no housing loan: Tree predicts ``yes'' (9216 train clients, actual subscription rate 16.0\%). The tree predicts ``yes'' because the class weight is set to ``balanced''. In the training data, \textasciitilde{}11.7\% of the clients are labeled ``yes'', therefore if a subscription rate is more than this ratio, tree classifies the example as ``yes''.
+\item path 2: outcome of previous marketing campaign was not successful, contact type is unknown, not married: Tree predicts ``no'' (3028 train clients, actual subscription rate 5.8\%, which is less than 11.7\%).
+\item path 4: outcome of previous marketing campaign was successful, number of contacts performed during this campaign is smaller than or equal to 6, has housing loan: Tree predicts ``yes'' (281 train clients, actual subscription rate 52.7\%, approximately 4.5x of the ``yes'' rate in the training data).
+\item path 6: outcome of previous marketing campaign was successful, number of contacts performed during this campaign is more than 6, younger than 28: Tree predicts ``yes'' (1 train client, actual subscription rate 100\%). Since this prediction is based on only one client, we should not rely upon it: This is an example of overfitting.
+\end{itemize}

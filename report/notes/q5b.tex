@@ -1,0 +1,5 @@
+\paragraph*{Robustness study}
+As the share of missing feature values increases from 0\% to 40\%, the performance of Gradient Boosting and Decision Tree dropped the most (0.6972 -> 0.581 on Decision Tree, 0.6952 -> 0.5324 on Gradient Boosting). Random Forest, Logistic Regression and Categorical NB models were less affected by the missing features (0.7000 -> 0.6319 on Random Forest, 0.6903 -> 0.6170 on Logistic Regression, 0.6850 -> 0.6199 on Categorical NB). Random Forest still stands out between the models when 40\% of the feature values are missing.
+
+
+The reason that Random Forest keeps its performance higher than Decision Tree and Gradient Boosting is that when a missing value is imputed, the instance is likely to follow a different path and end up in a different leaf in single or sequential trees. However, since Random Forest takes the average of a large number of trees, each of which uses different random subsets of features at its splits, it is less affected by the missing feature values.

@@ -1,0 +1,8 @@
+\paragraph*{Failure modes}
+Failure modes that would invalidate the reported results even if the code runs successfully:
+\begin{itemize}[nosep]
+\item Using the test data for hyperparameter tuning.
+\item Target leakage (e.g. using \texttt{duration}, which is known only after the call).
+\item Fitting the preprocessing (imputation, scaling, encoding) on the whole dataset instead of the training data only.
+\item Selecting the final model by looking at the test set.
+\end{itemize}

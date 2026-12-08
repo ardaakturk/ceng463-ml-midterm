@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Deviation of the \emph{yes} rate from the full data (percentage points), 200 seeds.}
+\label{tab:q1_sampling}
+\begin{tabular}{lllll}
+\toprule
+data & method & part & mean & max \\
+\midrule
+full (45,211 rows) & random & test & 0.2420 & 0.8720 \\
+full (45,211 rows) & random & train & 0.0960 & 0.3930 \\
+full (45,211 rows) & random & validation & 0.2430 & 0.8930 \\
+full (45,211 rows) & stratified & test & 0.0010 & 0.0010 \\
+full (45,211 rows) & stratified & train & 0.0010 & 0.0010 \\
+full (45,211 rows) & stratified & validation & 0.0020 & 0.0020 \\
+subsample (1,000 rows) & random & test & 1.6680 & 6.3000 \\
+subsample (1,000 rows) & random & train & 0.6420 & 2.2000 \\
+subsample (1,000 rows) & random & validation & 1.5110 & 5.8000 \\
+subsample (1,000 rows) & stratified & test & 0.2000 & 0.2000 \\
+subsample (1,000 rows) & stratified & train & 0.0810 & 0.1330 \\
+subsample (1,000 rows) & stratified & validation & 0.2530 & 0.3000 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,14 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Controlled leakage demonstration, 5-fold CV on train. The INVALID pipeline is shown only to illustrate leakage.}
+\label{tab:q1_leakage}
+\begin{tabular}{lrrrr}
+\toprule
+ & accuracy\_mean & accuracy\_std & macro\_f1\_mean & macro\_f1\_std \\
+\midrule
+valid (duration excluded) & 0.8911 & 0.0020 & 0.6015 & 0.0079 \\
+INVALID: leaky (duration included) & 0.9013 & 0.0022 & 0.6975 & 0.0044 \\
+\bottomrule
+\end{tabular}
+\end{table}

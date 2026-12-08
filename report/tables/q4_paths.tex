@@ -1,0 +1,22 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Decision paths of the depth-3 tree (train counts and actual subscription rate).}
+\label{tab:q4_paths}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+path & train\_clients & yes\_rate & predicts \\
+\midrule
+poutcome\_success $\leq$ 0.50  AND  contact\_missing $\leq$ 0.50  AND  housing\_yes $\leq$ 0.50 & 9216 & 0.1600 & yes \\
+poutcome\_success $\leq$ 0.50  AND  contact\_missing $\leq$ 0.50  AND  housing\_yes > 0.50 & 9234 & 0.0860 & no \\
+poutcome\_success $\leq$ 0.50  AND  contact\_missing > 0.50  AND  marital\_married $\leq$ 0.50 & 3028 & 0.0580 & no \\
+poutcome\_success $\leq$ 0.50  AND  contact\_missing > 0.50  AND  marital\_married > 0.50 & 4755 & 0.0330 & no \\
+poutcome\_success > 0.50  AND  campaign $\leq$ 6.50  AND  housing\_no $\leq$ 0.50 & 281 & 0.5270 & yes \\
+poutcome\_success > 0.50  AND  campaign $\leq$ 6.50  AND  housing\_no > 0.50 & 601 & 0.7000 & yes \\
+poutcome\_success > 0.50  AND  campaign > 6.50  AND  age $\leq$ 27.00 & 1 & 1.0 & yes \\
+poutcome\_success > 0.50  AND  campaign > 6.50  AND  age > 27.00 & 10 & 0.0 & no \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

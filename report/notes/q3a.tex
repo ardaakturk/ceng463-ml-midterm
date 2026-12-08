@@ -1,0 +1,8 @@
+\paragraph*{Data audit (Q3a)}
+\begin{itemize}[nosep]
+\item Missing values and duplicates: none (Cell 2).
+\item Target: median house value in \$100,000, right-skewed (skewness 0.97) and capped at 5.0 (\$500,000); 4.7\% of the training rows are at the cap (Cell 3).
+\item Highly correlated predictor pairs on the training set: Latitude–Longitude (r = --0.93) and AveRooms–AveBedrms (r = 0.78). The feature most correlated with the target is MedInc (r = 0.69) (Cell 4).
+\item Outliers: some maxima are far beyond the 99th percentile, e.g. AveOccup 599.7 vs. 5.5, AveRooms 61.8 vs. 10.2, Population 35,682 vs. 5,675 (Cell 5).
+\item Partitions and preprocessing: fixed 60/20/20 random split with seed 42 before any fitting; imputation and scaling are inside the model pipelines, so they are fitted on training data only.
+\end{itemize}

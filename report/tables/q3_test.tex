@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Q3: final, single evaluation of the regression models on the test set (target in \$100,000).}
+\label{tab:q3_test}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & selected\_by\_cv & val\_MAE & val\_RMSE & val\_R2 & test\_MAE & test\_RMSE & test\_R2 \\
+\midrule
+Dummy (mean) & False & 0.9248 & 1.1719 & -0.0002 & 0.9053 & 1.1448 & -0.0001 \\
+OLS & False & 0.5333 & 0.7278 & 0.6142 & 0.5333 & 0.7495 & 0.5713 \\
+Ridge & False & 0.5333 & 0.7278 & 0.6142 & 0.5333 & 0.7495 & 0.5713 \\
+Lasso & False & 0.5333 & 0.7277 & 0.6144 & 0.5332 & 0.7490 & 0.5719 \\
+Decision Tree & False & 0.4171 & 0.6175 & 0.7223 & 0.4112 & 0.6093 & 0.7167 \\
+Random Forest & True & 0.3393 & 0.4978 & 0.8195 & 0.3374 & 0.5060 & 0.8046 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

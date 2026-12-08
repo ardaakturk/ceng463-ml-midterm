@@ -1,0 +1,9 @@
+LLMs were used only for coding, debugging, environment setup and explanations, as allowed by the exam rules. Tools: Claude in the browser (claude.ai) and Claude Code (command-line assistant).
+
+\begin{itemize}[nosep]
+\item Code: Claude wrote most of the code in \texttt{src/} (data loading, audit, split, preprocessing, evaluation helpers) and the notebook cells, following my requests and design decisions, and fixed bugs I found while running them.
+\item Explanations: concepts such as pipelines and leakage, fit/transform, cross-validation and GridSearchCV, metrics (precision, recall, F1, ROC-AUC, PR-AUC), decision thresholds, bias–variance, regularization, bagging/boosting and the bootstrap.
+\item Report support: Claude built the LaTeX skeleton and generated the tables and figures from the saved results. For some notes Claude prepared an outline with the relevant numbers and I filled in the content; for others (Introduction, Methods, Validation scheme and several result summaries) Claude drafted factual summaries of the results, without interpretation, which I reviewed. Claude also transferred my notebook notes into the report word for word (formatting only), checked them for factual errors, made small factual, precision and language corrections, and translated the notes I wrote in Turkish into English.
+\item Example prompts: ``Can you explain build\_preprocessor?'', ``Why did the valid and the leaky pipeline give identical scores?'', ``Check my note under Cell 13.''
+\item All interpretations and conclusions in this report are my own; all reported numbers come from the executed notebooks.
+\end{itemize}

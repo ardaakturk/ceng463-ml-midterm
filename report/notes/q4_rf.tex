@@ -1,0 +1,10 @@
+\paragraph*{Random Forest (Q4c): bagging, randomized feature selection, variance and tree correlation}
+\begin{itemize}[nosep]
+\item Number of trees: Validation PR-AUC score of 1 tree is 0.3180, and 0.4614 for 100 trees. PR-AUC increases quickly at first and levels off after about 100 trees (0.4614 at 100, 0.4608 at 300); adding trees never causes a real drop.
+\begin{itemize}[nosep]
+\item Adding more trees does not cause overfitting. Because each tree is trained on a different bootstrap and different subset of features. Taking the average reduces the variance (overfit).
+\end{itemize}
+\item Max depth: As the depth grows (8 $\rightarrow$ 16 $\rightarrow$ None), the training Macro-F1 rises strongly (0.664 $\rightarrow$ 0.769 $\rightarrow$ 0.801) as the trees start to learn noise, while the CV Macro-F1 rises much less (0.649 $\rightarrow$ 0.691 $\rightarrow$ 0.696), so the train–CV gap widens.
+\item Max features: If the number of features each tree is trained on is too low, they tend to be underfit and be weak; their average is also weak. If the number of features is too high, the trees become more similar (correlated) and make the same mistakes, so averaging them cancels less of the error and the variance is reduced less. The sweet spot is around the middle: 0.5 (each tree sees half of the features) seems to give the best result.
+\item Leaf size: As the number of samples for each leaf drops, tree overfits (1.000 Macro-F1 on the training folds, while 0.626 in CV). When we have 10 samples for each leaf, Macro-F1 is 0.8007 on the training folds and 0.6959 in CV. Random forest does not eliminate overfitting, but it keeps it in control.
+\end{itemize}

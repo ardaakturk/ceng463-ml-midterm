@@ -1,0 +1,20 @@
+The difference in Macro-F1 score on the validation set between Random Forest and Decision Tree was 0.0028. Sampling unit: one client; 2000 paired resamples (both models scored on the same resampled clients). After bootstrapping, we can conclude that this difference might be explained by luck; the difference was 0.0028 while the 95\% confidence interval is [-0.0067, 0.0116]. The interval contains 0.000 and Decision Tree performs better on some resamples. Therefore we cannot conclude that Random Forest performs better than Decision Tree with the validation set.
+
+
+On the OOF train set, the difference in Macro-F1 was +0.0078. The 95\% confidence interval is [0.0032, 0.0126], the interval does not contain 0.000, the Random Forest consistently performed better than Decision Tree.
+
+
+The difference between the results on validation set and OOF train set is the size. More data causes less uncertainty.
+
+
+\paragraph*{What this interval permits to conclude}
+\begin{itemize}[nosep]
+\item We can make inference about the possible difference between the two models. The upper limit at both intervals is approximately 0.012. So the difference is very small even if Random Forest is superior.
+\end{itemize}
+
+\paragraph*{What this interval does not permit to conclude}
+\begin{itemize}[nosep]
+\item Although the validation interval contains 0.0000, we cannot conclude that these two models are equal. The difference could not be observed on the validation set; but this does not mean that there is no difference between the models.
+\item This interval does not cover what would happen if the models were trained again with a different training set or a different seed.
+\item A statistical difference is not directly equal to a practical importance. A difference of 0.008 in Macro-F1 might be too insignificant when compared with explainability or training cost.
+\end{itemize}

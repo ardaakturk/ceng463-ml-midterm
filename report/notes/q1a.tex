@@ -1,0 +1,7 @@
+\paragraph*{Audit findings (Q1a)}
+\begin{itemize}[nosep]
+\item Missing values (recorded as ``unknown'' in the original data): job 288 (0.6\%), education 1,857 (4.1\%), contact 13,020 (28.8\%), poutcome 36,959 (81.8\%) (Cell 5).
+\item Duplicates: no fully duplicated rows and no rows with duplicated features (Cell 6).
+\item Anomalous values: pdays = --1 (``never contacted'') in 36,954 rows (81.7\%); poutcome is missing in 36,959 rows, 36,954 of which have pdays = --1. Extreme values: balance from --8,019 to 102,127, campaign up to 63, previous up to 275 (Cell 7).
+\item Problematic predictor: duration (median 164 s for ``no'' vs. 426 s for ``yes'') is known only after the call has ended, so it is excluded from all models (Cell 7).
+\end{itemize}

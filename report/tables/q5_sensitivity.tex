@@ -1,0 +1,24 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Weight sensitivity: one weight changed at a time.}
+\label{tab:q5_sensitivity}
+\begin{tabular}{llll}
+\toprule
+changed & winner & runner\_up & margin \\
+\midrule
+performance x0.5 & Logistic Regression & Decision Tree & 0.1302 \\
+performance x1.5 & Random Forest & Decision Tree & 0.0299 \\
+robustness x0.5 & Decision Tree & Logistic Regression & 0.0356 \\
+robustness x1.5 & Logistic Regression & Random Forest & 0.0058 \\
+interpretability x0.5 & Random Forest & Decision Tree & 0.0190 \\
+interpretability x1.5 & Logistic Regression & Decision Tree & 0.0456 \\
+inference\_cost x0.5 & Random Forest & Logistic Regression & 0.0390 \\
+inference\_cost x1.5 & Logistic Regression & Decision Tree & 0.0106 \\
+simplicity x0.5 & Decision Tree & Random Forest & 0.0013 \\
+simplicity x1.5 & Logistic Regression & Decision Tree & 0.0268 \\
+training\_cost x0.5 & Random Forest & Logistic Regression & 0.0073 \\
+training\_cost x1.5 & Logistic Regression & Decision Tree & 0.0123 \\
+\bottomrule
+\end{tabular}
+\end{table}

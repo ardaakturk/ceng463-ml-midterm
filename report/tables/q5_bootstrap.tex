@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Paired bootstrap (2000 resamples, unit = client).}
+\label{tab:q5_bootstrap}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & A & B & n\_clients & observed\_diff\_A\_minus\_B & ci95\_low & ci95\_high & share\_resamples\_A\_better \\
+\midrule
+validation & Random Forest & Decision Tree & 9042 & 0.0028 & -0.0067 & 0.0116 & 0.7175 \\
+out-of-fold (train) & Random Forest & Decision Tree & 27126 & 0.0078 & 0.0032 & 0.0126 & 0.9990 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
