@@ -1,0 +1,3 @@
+,A,B,n_clients,observed_diff_A_minus_B,ci95_low,ci95_high,share_resamples_A_better
+validation,Random Forest,Decision Tree,9042,0.0027868830904115294,-0.00669215910160863,0.011622225098071924,0.7175
+out-of-fold (train),Random Forest,Decision Tree,27126,0.007777551581406028,0.003155387038335114,0.012596412153225893,0.999

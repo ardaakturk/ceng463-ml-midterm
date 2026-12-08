@@ -1,0 +1,61 @@
+{
+  "candidates": {
+    "Logistic Regression": {
+      "key": "logreg",
+      "params": {
+        "model__C": 100,
+        "model__class_weight": "balanced"
+      },
+      "decision_threshold": 0.6606235337720264
+    },
+    "Categorical NB": {
+      "key": "categorical_nb",
+      "params": {
+        "model__alpha": 0.1,
+        "preprocess__numeric__bin__n_bins": 50,
+        "preprocess__numeric__bin__strategy": "uniform"
+      },
+      "decision_threshold": 0.4099406853735861
+    },
+    "Decision Tree": {
+      "key": "decision_tree",
+      "params": {
+        "model__ccp_alpha": 0.002,
+        "model__class_weight": "balanced",
+        "model__criterion": "gini",
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 1
+      },
+      "decision_threshold": 0.79289157374268
+    },
+    "Random Forest": {
+      "key": "random_forest",
+      "params": {
+        "model__class_weight": "balanced_subsample",
+        "model__max_depth": null,
+        "model__max_features": 0.5,
+        "model__min_samples_leaf": 10,
+        "model__n_estimators": 300
+      },
+      "decision_threshold": 0.5117581073697679
+    },
+    "Gradient Boosting": {
+      "key": "gradient_boosting",
+      "params": {
+        "model__learning_rate": 0.3,
+        "model__n_estimators": 1000
+      },
+      "decision_threshold": 0.24630725756729085
+    }
+  },
+  "selection_rule": "highest weighted multi-criteria score with BASE_WEIGHTS (Cell 6)",
+  "base_weights": {
+    "performance": 0.4,
+    "robustness": 0.2,
+    "interpretability": 0.15,
+    "inference_cost": 0.1,
+    "simplicity": 0.1,
+    "training_cost": 0.05
+  },
+  "selected_model": "Logistic Regression"
+}

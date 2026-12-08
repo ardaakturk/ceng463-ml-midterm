@@ -1,0 +1,13 @@
+changed,winner,runner_up,margin
+performance x0.5,Logistic Regression,Decision Tree,0.13023757000055114
+performance x1.5,Random Forest,Decision Tree,0.02986901548676668
+robustness x0.5,Decision Tree,Logistic Regression,0.03559537526741263
+robustness x1.5,Logistic Regression,Random Forest,0.005766431856151444
+interpretability x0.5,Random Forest,Decision Tree,0.01896771473127734
+interpretability x1.5,Logistic Regression,Decision Tree,0.045557257095673376
+inference_cost x0.5,Random Forest,Logistic Regression,0.038954251810633944
+inference_cost x1.5,Logistic Regression,Decision Tree,0.010628100808922403
+simplicity x0.5,Decision Tree,Random Forest,0.0012682777616510599
+simplicity x1.5,Logistic Regression,Decision Tree,0.026800683851919582
+training_cost x0.5,Random Forest,Logistic Regression,0.007341485667729963
+training_cost x1.5,Logistic Regression,Decision Tree,0.012258606275764694

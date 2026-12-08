@@ -1,0 +1,8 @@
+,macro_f1@0.5,macro_f1@0.5,macro_f1@tuned,macro_f1@tuned
+,mean,std,mean,std
+model,,,,
+Logistic Regression,0.6075,0.0088,0.6805,0.0085
+Categorical NB,0.6648,0.0067,0.6673,0.0087
+Decision Tree,0.6782,0.0146,0.6882,0.0062
+Random Forest,0.6959,0.0066,0.6961,0.0059
+Gradient Boosting,0.6516,0.0049,0.6787,0.0104

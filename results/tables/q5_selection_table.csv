@@ -1,0 +1,6 @@
+,val_macro_f1,robustness_f1_at_40pct_missing,robustness_retention,interpretability_1to5,simplicity_1to5,train_seconds,inference_ms_per_1000,score_performance,score_robustness,score_interpretability,score_inference_cost,score_simplicity,score_training_cost,weighted_score
+Logistic Regression,0.6903,0.617,0.8939,5.0,5.0,0.108,1.7184,0.3512,0.9201,1.0,0.9937,1.0,0.9415,0.7209
+Decision Tree,0.6972,0.581,0.8333,3.0,4.0,0.139,1.6857,0.8148,0.485,0.5,1.0,0.6667,0.8978,0.7095
+Random Forest,0.7,0.6319,0.9027,2.0,4.0,10.617,36.0285,1.0,0.9834,0.25,0.0,0.6667,0.148,0.7083
+Categorical NB,0.685,0.6199,0.905,4.0,3.0,0.077,1.9634,0.0,1.0,0.75,0.9502,0.3333,1.0,0.4909
+Gradient Boosting,0.6952,0.5324,0.7658,1.0,2.0,24.986,9.4419,0.6824,0.0,0.0,0.4373,0.0,0.0,0.3167
