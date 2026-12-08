@@ -3,28 +3,25 @@
 \small
 \caption{Built-in (impurity, train) vs. permutation importance (PR-AUC drop, validation), shares of total.}
 \label{tab:q4_importance}
-\resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrr}
 \toprule
- & Random Forest & Random Forest.1 & Gradient Boosting & Gradient Boosting.1 \\
+ & RF impurity & RF permutation & GB impurity & GB permutation \\
 \midrule
-nan & impurity (train) & permutation (validation) & impurity (train) & permutation (validation) \\
-default & 0.0006 & 0.0 & 0.002 & 0.0012 \\
-education & 0.0323 & 0.0026 & 0.016 & 0.0033 \\
+default & 0.0006 & 0.0 & 0.0020 & 0.0012 \\
+education & 0.0323 & 0.0026 & 0.0160 & 0.0033 \\
 job & 0.0487 & 0.0034 & 0.0491 & 0.0188 \\
 marital & 0.0303 & 0.0073 & 0.0159 & 0.0105 \\
 previous & 0.0126 & 0.0096 & 0.0173 & 0.0019 \\
-loan & 0.019 & 0.0129 & 0.0044 & 0.0136 \\
-balance & 0.1661 & 0.0161 & 0.1828 & 0.035 \\
+loan & 0.0190 & 0.0129 & 0.0044 & 0.0136 \\
+balance & 0.1661 & 0.0161 & 0.1828 & 0.0350 \\
 age & 0.1188 & 0.0205 & 0.1056 & 0.0515 \\
 campaign & 0.0546 & 0.0226 & 0.0242 & 0.0337 \\
 pdays & 0.0507 & 0.0543 & 0.0968 & 0.1198 \\
-day\_of\_month & 0.115 & 0.0638 & 0.0691 & 0.1542 \\
-housing & 0.0438 & 0.0834 & 0.025 & 0.0201 \\
-month & 0.1175 & 0.1902 & 0.195 & 0.2758 \\
+day\_of\_month & 0.1150 & 0.0638 & 0.0691 & 0.1542 \\
+housing & 0.0438 & 0.0834 & 0.0250 & 0.0201 \\
+month & 0.1175 & 0.1902 & 0.1950 & 0.2758 \\
 contact & 0.0813 & 0.2231 & 0.0384 & 0.1593 \\
-poutcome & 0.1086 & 0.29 & 0.1583 & 0.1013 \\
+poutcome & 0.1086 & 0.2900 & 0.1583 & 0.1013 \\
 \bottomrule
 \end{tabular}
-}
 \end{table}

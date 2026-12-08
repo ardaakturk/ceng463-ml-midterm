@@ -24,7 +24,7 @@ This study follows the full machine-learning workflow on two real datasets, with
 
 - Fixed 60/20/20 train/validation/test split with seed 42, made before any fitting (stratified for classification, random for regression).
 - All preprocessing is inside scikit-learn pipelines, so it is fitted only on the training data or on the training folds during cross-validation.
-- Hyperparameters are chosen by 5-fold cross-validation on the training set (stratified and shuffled for classification, seed 42), with Macro-F1 as the selection metric for classification and RMSE for regression. Search spaces are listed in the search-space table (Section 4).
+- Hyperparameters are chosen by 5-fold cross-validation on the training set (stratified and shuffled for classification, seed 42), with Macro-F1 as the selection metric for classification and RMSE for regression. Search spaces are listed in the search-space table below.
 - Each finalized classifier's decision threshold is tuned on its out-of-fold predictions (maximum Macro-F1) and frozen; validation and test are never used to choose it.
 - The validation set is used only for analysis (metrics, error analysis, importance, robustness, bootstrap). The test set is used once, after the candidates, thresholds and selection rule were frozen.
 

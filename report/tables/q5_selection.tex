@@ -1,19 +1,17 @@
 \begin{table}[H]
 \centering
 \small
-\caption{Multi-criteria selection table (baseline weights).}
+\caption{Multi-criteria selection table: measured criteria and judgement scores.}
 \label{tab:q5_selection}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrrrrrrrrrrrrr}
+\begin{tabular}{lrrrrrr}
 \toprule
- & val\_macro\_f1 & robustness\_f1\_at\_40pct\_missing & robustness\_retention & interpretability\_1to5 & simplicity\_1to5 & train\_seconds & inference\_ms\_per\_1000 & score\_performance & score\_robustness & score\_interpretability & score\_inference\_cost & score\_simplicity & score\_training\_cost & weighted\_score \\
+ & val Macro-F1 & robustness & interpret. (1-5) & simplicity (1-5) & train s & ms/1000 \\
 \midrule
-Logistic Regression & 0.6903 & 0.6170 & 0.8939 & 5.0 & 5.0 & 0.1080 & 1.7184 & 0.3512 & 0.9201 & 1.0 & 0.9937 & 1.0 & 0.9415 & 0.7209 \\
-Decision Tree & 0.6972 & 0.5810 & 0.8333 & 3.0 & 4.0 & 0.1390 & 1.6857 & 0.8148 & 0.4850 & 0.5000 & 1.0 & 0.6667 & 0.8978 & 0.7095 \\
-Random Forest & 0.7000 & 0.6319 & 0.9027 & 2.0 & 4.0 & 10.6170 & 36.0285 & 1.0 & 0.9834 & 0.2500 & 0.0 & 0.6667 & 0.1480 & 0.7083 \\
-Categorical NB & 0.6850 & 0.6199 & 0.9050 & 4.0 & 3.0 & 0.0770 & 1.9634 & 0.0 & 1.0 & 0.7500 & 0.9502 & 0.3333 & 1.0 & 0.4909 \\
-Gradient Boosting & 0.6952 & 0.5324 & 0.7658 & 1.0 & 2.0 & 24.9860 & 9.4419 & 0.6824 & 0.0 & 0.0 & 0.4373 & 0.0 & 0.0 & 0.3167 \\
+Logistic Regression & 0.6903 & 0.8939 & 5.0 & 5.0 & 0.1080 & 1.7184 \\
+Decision Tree & 0.6972 & 0.8333 & 3.0 & 4.0 & 0.1390 & 1.6857 \\
+Random Forest & 0.7000 & 0.9027 & 2.0 & 4.0 & 10.6170 & 36.0285 \\
+Categorical NB & 0.6850 & 0.9050 & 4.0 & 3.0 & 0.0770 & 1.9634 \\
+Gradient Boosting & 0.6952 & 0.7658 & 1.0 & 2.0 & 24.9860 & 9.4419 \\
 \bottomrule
 \end{tabular}
-}
 \end{table}

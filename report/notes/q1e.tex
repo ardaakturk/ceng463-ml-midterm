@@ -1,8 +1,7 @@
 \paragraph*{Failure modes}
 Failure modes that would invalidate the reported results even if the code runs successfully:
 \begin{itemize}[nosep]
-\item Using the test data for hyperparameter tuning.
-\item Target leakage (e.g. using \texttt{duration}, which is known only after the call).
-\item Fitting the preprocessing (imputation, scaling, encoding) on the whole dataset instead of the training data only.
-\item Selecting the final model by looking at the test set.
+\item Using the test set for tuning or selection: when something is chosen by looking at test scores, the test set is no longer ``unseen'' data and the reported score becomes optimistic, because the chosen configuration is exactly the one that looks best on that data.
+\item Fitting the preprocessing on the whole dataset: if the scaler, imputer or encoder is fitted on all rows, the statistics of the validation and test rows leak into training and the evaluation is no longer independent.
+\item Target leakage (\texttt{duration}): a feature that is created after the outcome is known inflates the score, and cross-validation cannot detect it because the feature is present in every fold.
 \end{itemize}

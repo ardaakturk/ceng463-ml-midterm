@@ -4,15 +4,22 @@
 \caption{Tree ensembles vs. the Q2 reference (validation; times single-core).}
 \label{tab:q4_comparison}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrrrrrrrrrrr}
+\begin{tabular}{lrrrrr}
 \toprule
- & cv\_macro\_f1\_mean & cv\_macro\_f1\_std & threshold & val\_macro\_f1@0.5 & val\_macro\_f1@tuned & val\_accuracy@tuned & val\_recall\_yes@tuned & val\_precision\_yes@tuned & val\_roc\_auc & val\_pr\_auc & train\_seconds & inference\_ms\_per\_1000 \\
+ & Logistic Regression (Q2 ref.) & Decision Tree & Random Forest & AdaBoost & Gradient Boosting \\
 \midrule
-Logistic Regression (Q2 ref.) & 0.6075 & 0.0088 & 0.6606 & 0.6105 & 0.6903 & 0.8783 & 0.4234 & 0.4776 & 0.7698 & 0.4083 & 0.1080 & 1.2161 \\
-Decision Tree & 0.6782 & 0.0146 & 0.7929 & 0.6900 & 0.6972 & 0.8717 & 0.4811 & 0.4545 & 0.7571 & 0.3753 & 0.1390 & 1.2277 \\
-Random Forest & 0.6959 & 0.0066 & 0.5118 & 0.6989 & 0.7000 & 0.8637 & 0.5340 & 0.4333 & 0.7970 & 0.4608 & 10.6170 & 24.7880 \\
-AdaBoost & 0.6104 & 0.0059 & 0.3646 & 0.6239 & 0.6672 & 0.8600 & 0.4225 & 0.4056 & 0.7525 & 0.3652 & 0.3340 & 1.9342 \\
-Gradient Boosting & 0.6516 & 0.0049 & 0.2463 & 0.6727 & 0.6952 & 0.8728 & 0.4679 & 0.4575 & 0.7799 & 0.4066 & 24.9860 & 6.6801 \\
+cv\_macro\_f1\_mean & 0.6075 & 0.6782 & 0.6959 & 0.6104 & 0.6516 \\
+cv\_macro\_f1\_std & 0.0088 & 0.0146 & 0.0066 & 0.0059 & 0.0049 \\
+threshold & 0.6606 & 0.7929 & 0.5118 & 0.3646 & 0.2463 \\
+val\_macro\_f1@0.5 & 0.6105 & 0.6900 & 0.6989 & 0.6239 & 0.6727 \\
+val\_macro\_f1@tuned & 0.6903 & 0.6972 & 0.7000 & 0.6672 & 0.6952 \\
+val\_accuracy@tuned & 0.8783 & 0.8717 & 0.8637 & 0.8600 & 0.8728 \\
+val\_recall\_yes@tuned & 0.4234 & 0.4811 & 0.5340 & 0.4225 & 0.4679 \\
+val\_precision\_yes@tuned & 0.4776 & 0.4545 & 0.4333 & 0.4056 & 0.4575 \\
+val\_roc\_auc & 0.7698 & 0.7571 & 0.7970 & 0.7525 & 0.7799 \\
+val\_pr\_auc & 0.4083 & 0.3753 & 0.4608 & 0.3652 & 0.4066 \\
+train\_seconds & 0.1080 & 0.1390 & 10.6170 & 0.3340 & 24.9860 \\
+inference\_ms\_per\_1000 & 1.2161 & 1.2277 & 24.7880 & 1.9342 & 6.6801 \\
 \bottomrule
 \end{tabular}
 }

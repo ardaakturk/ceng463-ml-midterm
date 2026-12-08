@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Criteria rescaled to [0, 1] (1 = best) and the weighted score with the baseline weights.}
+\label{tab:q5_selection_scaled}
+\begin{tabular}{lrrrrrrr}
+\toprule
+ & perform. & robust. & interpret. & inference & simplicity & training & weighted \\
+\midrule
+Logistic Regression & 0.3512 & 0.9201 & 1.0 & 0.9937 & 1.0 & 0.9415 & 0.7209 \\
+Decision Tree & 0.8148 & 0.4850 & 0.5000 & 1.0 & 0.6667 & 0.8978 & 0.7095 \\
+Random Forest & 1.0 & 0.9834 & 0.2500 & 0.0 & 0.6667 & 0.1480 & 0.7083 \\
+Categorical NB & 0.0 & 1.0 & 0.7500 & 0.9502 & 0.3333 & 1.0 & 0.4909 \\
+Gradient Boosting & 0.6824 & 0.0 & 0.0 & 0.4373 & 0.0 & 0.0 & 0.3167 \\
+\bottomrule
+\end{tabular}
+\end{table}
